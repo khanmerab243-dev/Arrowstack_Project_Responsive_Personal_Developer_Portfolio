@@ -1,261 +1,249 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Meerab Khan — web developer and creative digital designer.">
-  <title>Meerab Khan | Web Developer & Creative Designer</title>
+  <meta name="description" content="Meerab Khan - Web Developer and Creative Designer">
+  <title>Meerab Khan | Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --ink: #172033;
-      --muted: #697386;
-      --paper: #f7f8fc;
-      --white: #fff;
-      --purple: #7557e8;
-      --pink: #e78bb5;
-      --line: #e8eaf1;
-      --shadow: 0 18px 55px rgba(35, 31, 75, .09);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0; color: var(--ink); background: var(--paper);
-      font-family: "DM Sans", sans-serif; line-height: 1.65;
-    }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; }
-    .container { width: min(1120px, calc(100% - 44px)); margin: 0 auto; }
-    .topbar {
-      position: sticky; top: 0; z-index: 10; background: rgba(247,248,252,.88);
-      backdrop-filter: blur(16px); border-bottom: 1px solid rgba(232,234,241,.8);
-    }
-    nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { font: 800 1.2rem "Manrope", sans-serif; letter-spacing: -.7px; }
-    .brand span { color: var(--purple); }
-    .navlinks { display: flex; align-items: center; gap: 30px; color: #596174; font-size: .92rem; }
-    .navlinks a:hover { color: var(--purple); }
-    .nav-cta, .button {
-      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-      border: 0; border-radius: 999px; padding: 12px 21px; color: white;
-      background: linear-gradient(110deg, var(--purple), #9b68d9); font-weight: 700;
-      box-shadow: 0 9px 22px rgba(117,87,232,.2); transition: transform .2s, box-shadow .2s;
-    }
-    .nav-cta:hover, .button:hover { transform: translateY(-2px); box-shadow: 0 13px 25px rgba(117,87,232,.27); }
-    .hero { padding: 94px 0 88px; overflow: hidden; }
-    .hero-grid { display: grid; grid-template-columns: 1.12fr .88fr; gap: 65px; align-items: center; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--purple); background: #efebff; padding: 8px 14px; border-radius: 99px; font-size: .82rem; font-weight: 700; }
-    .eyebrow:before { content: ""; width: 7px; height: 7px; background: #7d60ec; border-radius: 50%; }
-    h1, h2, h3 { font-family: "Manrope", sans-serif; line-height: 1.15; letter-spacing: -1.5px; }
-    h1 { margin: 23px 0 18px; font-size: clamp(2.8rem, 6vw, 4.8rem); }
-    h1 em { color: var(--purple); font-style: normal; }
-    .hero-copy { max-width: 590px; color: var(--muted); font-size: 1.08rem; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
-    .button.secondary { background: white; color: var(--ink); border: 1px solid var(--line); box-shadow: none; }
-    .quick-facts { display: flex; flex-wrap: wrap; gap: 25px; margin-top: 38px; color: var(--muted); font-size: .88rem; }
-    .quick-facts strong { color: var(--ink); display: block; font: 800 1.25rem "Manrope", sans-serif; }
-    .visual { min-height: 440px; position: relative; display: grid; place-items: center; }
-    .visual-card {
-      width: min(100%, 390px); min-height: 390px; padding: 30px; border-radius: 34px;
-      color: white; position: relative; overflow: hidden;
-      background: linear-gradient(145deg, #6f57df 5%, #9673e7 54%, #e58bb6 110%);
-      box-shadow: 0 30px 70px rgba(105,79,194,.24);
-    }
-    .visual-card:before, .visual-card:after { content: ""; position: absolute; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; }
-    .visual-card:before { width: 340px; height: 340px; right: -125px; top: -120px; }
-    .visual-card:after { width: 250px; height: 250px; left: -120px; bottom: -100px; }
-    .monogram { width: 112px; height: 112px; display: grid; place-items: center; border-radius: 30px; background: rgba(255,255,255,.17); border: 1px solid rgba(255,255,255,.3); font: 800 3rem "Manrope", sans-serif; }
-    .visual-card h2 { font-size: 2rem; margin: 38px 0 8px; letter-spacing: -.8px; }
-    .visual-card p { color: rgba(255,255,255,.83); max-width: 250px; }
-    .float-tag { position: absolute; z-index: 2; background: white; color: var(--ink); border-radius: 16px; padding: 13px 17px; box-shadow: var(--shadow); font-weight: 700; font-size: .88rem; }
-    .tag-one { top: 42px; right: -5px; } .tag-two { bottom: 35px; left: -25px; }
-    section { padding: 82px 0; }
-    .section-head { max-width: 650px; margin-bottom: 38px; }
-    .kicker { color: var(--purple); font-weight: 800; text-transform: uppercase; letter-spacing: 1.8px; font-size: .75rem; }
-    h2 { font-size: clamp(2rem, 4vw, 3rem); margin: 10px 0 13px; }
-    .section-head p, .muted { color: var(--muted); }
-    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 55px; align-items: start; }
-    .about-note { background: #f0edff; border-radius: 25px; padding: 30px; color: #4e4380; }
-    .about-note strong { display: block; font: 800 1.5rem "Manrope", sans-serif; margin-bottom: 9px; }
-    .skill-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-    .skill-list span { background: white; border: 1px solid var(--line); padding: 9px 14px; border-radius: 99px; color: #525b6d; font-size: .88rem; }
-    .services { background: white; }
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .service-card, .project-card { background: white; border: 1px solid var(--line); border-radius: 22px; padding: 25px; transition: transform .2s, box-shadow .2s; }
-    .service-card:hover, .project-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
-    .icon-box { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 15px; background: #f0edff; color: var(--purple); font-size: 1.35rem; }
-    .service-card h3, .project-card h3 { font-size: 1.15rem; margin: 20px 0 9px; letter-spacing: -.4px; }
-    .service-card p, .project-card p { color: var(--muted); font-size: .93rem; margin: 0; }
-    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-    .project-art { height: 205px; border-radius: 16px; display: grid; place-items: center; overflow: hidden; margin-bottom: 20px; }
-    .art-one { background: linear-gradient(135deg, #d9d1ff, #f8d8e8); }
-    .art-two { background: linear-gradient(135deg, #c9e9e7, #e5e1ff); }
-    .mock-window { width: 72%; height: 75%; background: rgba(255,255,255,.85); border-radius: 12px; padding: 13px; box-shadow: 0 12px 28px rgba(44,42,79,.12); }
-    .mock-line { height: 7px; border-radius: 10px; background: #d9d4ed; margin: 9px 0; width: 75%; }
-    .mock-line.short { width: 43%; } .mock-block { height: 65px; border-radius: 8px; background: linear-gradient(100deg,#8b73e8,#e69ac0); margin-top: 13px; }
-    .project-meta { color: var(--purple); font-size: .78rem; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; }
-    .contact { background: #191e32; color: white; }
-    .contact .section-head p { color: #b6bdce; }
-    .contact-panel { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 32px; border: 1px solid rgba(255,255,255,.14); border-radius: 24px; background: rgba(255,255,255,.06); }
-    .contact-panel p { margin: 5px 0 0; color: #b6bdce; }
-    .contact-email { color: #e5dfff; font-weight: 700; overflow-wrap: anywhere; }
-    footer { padding: 24px 0; background: #14182a; color: #9da5b8; font-size: .86rem; }
-    .footer-row { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
-    .menu-toggle { display: none; background: none; border: 0; color: var(--ink); font-size: 1.5rem; cursor: pointer; }
-    @media (max-width: 800px) {
-      .hero-grid, .about-grid { grid-template-columns: 1fr; gap: 35px; }
-      .hero { padding-top: 65px; } .visual { min-height: 390px; }
-      .cards { grid-template-columns: repeat(2, 1fr); }
-      .navlinks { display: none; position: absolute; top: 76px; left: 0; right: 0; padding: 20px 25px; background: white; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 17px; }
-      .navlinks.open { display: flex; } .menu-toggle { display: block; }
-      .nav-cta { display: none; }
-    }
-    @media (max-width: 560px) {
-      .container { width: min(100% - 32px, 1120px); }
-      section { padding: 62px 0; } .cards, .projects-grid { grid-template-columns: 1fr; }
-      .contact-panel { align-items: flex-start; flex-direction: column; padding: 24px; }
-      .visual-card { min-height: 350px; } .tag-one { right: -3px; } .tag-two { left: -5px; }
-      .quick-facts { gap: 18px; }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="container">
-      <nav aria-label="Main navigation">
-        <a class="brand" href="#home">Meerab<span>.</span></a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-        <div class="navlinks" id="navLinks">
-          <a href="#about">About</a><a href="#services">Services</a><a href="#work">Portfolio</a><a href="#contact">Contact</a>
-        </div>
-        <a class="nav-cta" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
-      </nav>
+
+<header class="header">
+  <nav class="container navbar">
+    <a href="#home" class="logo">Meerab<span>.</span></a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#contact">Contact</a>
     </div>
-  </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="container hero-grid">
-        <div>
-          <span class="eyebrow">Available for select projects</span>
-          <h1>Thoughtful design.<br><em>Beautifully built.</em></h1>
-          <p class="hero-copy">Hi, I'm Meerab Khan — a web developer and creative designer who enjoys turning ideas into clean, engaging digital experiences. I build websites that look polished, feel intuitive and work beautifully across devices.</p>
-          <div class="hero-actions">
-            <a class="button" href="#work">Explore my work <span aria-hidden="true">↗</span></a>
-            <a class="button secondary" href="#contact">Get in touch</a>
-          </div>
-          <div class="quick-facts">
-            <div><strong>Web</strong>Design & development</div>
-            <div><strong>Creative</strong>Digital experiences</div>
-            <div><strong>Detail</strong>Focused approach</div>
-          </div>
-        </div>
-        <div class="visual" aria-label="Meerab Khan portfolio introduction graphic">
-          <div class="visual-card">
-            <div class="monogram">MK</div>
-            <h2>Meerab Khan</h2>
-            <p>Web Developer<br>Creative Digital Designer</p>
-            <div style="position:absolute;right:28px;bottom:25px;font-size:2.3rem;opacity:.8">✳</div>
-          </div>
-          <div class="float-tag tag-one">✦ Creative thinking</div>
-          <div class="float-tag tag-two">⌘ Clean code, clear ideas</div>
-        </div>
+    <a href="#contact" class="nav-button">Let's Talk ↗</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero section" id="home">
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <span class="eyebrow">Creative Developer & Designer</span>
+      <h1>Building Digital<br>Experiences That<br><span>Inspire.</span></h1>
+      <p>
+        Hello, I'm Meerab Khan. I create beautiful, modern and
+        user-friendly websites that help brands make a lasting
+        impression online.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#portfolio" class="btn primary">Explore My Work ↗</a>
+        <a href="#contact" class="btn outline">Contact Me</a>
       </div>
-    </section>
 
-    <section id="about">
-      <div class="container about-grid">
-        <div class="section-head">
-          <span class="kicker">A little about me</span>
-          <h2>Digital ideas, made with care.</h2>
-          <p>I believe a good website should feel as good as it looks — easy to explore, thoughtfully arranged and built around its purpose.</p>
-        </div>
-        <div>
-          <p class="muted">My work brings together visual design and front-end development. From the first layout to the final responsive details, I focus on creating a smooth experience for the people who use it. I enjoy learning new tools, solving practical problems and giving every project its own visual personality.</p>
-          <div class="skill-list">
-            <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Responsive Design</span><span>UI Design</span><span>Landing Pages</span><span>Web Design</span><span>Creative Direction</span>
-          </div>
-        </div>
+      <div class="hero-info">
+        <div><strong>Web</strong><small>Development</small></div>
+        <div><strong>UI/UX</strong><small>Design</small></div>
+        <div><strong>Creative</strong><small>Solutions</small></div>
       </div>
-    </section>
-
-    <section class="services" id="services">
-      <div class="container">
-        <div class="section-head">
-          <span class="kicker">What I do</span>
-          <h2>Skills & services</h2>
-          <p>Practical digital solutions with a balance of style, clarity and usability.</p>
-        </div>
-        <div class="cards">
-          <article class="service-card"><div class="icon-box">⌘</div><h3>Website Development</h3><p>Responsive, well-structured websites designed to work smoothly on desktop, tablet and mobile.</p></article>
-          <article class="service-card"><div class="icon-box">✧</div><h3>UI & Web Design</h3><p>Clean layouts, considered colour palettes and easy-to-follow page experiences.</p></article>
-          <article class="service-card"><div class="icon-box">↗</div><h3>Landing Pages</h3><p>Focused pages for personal brands, services and products, with clear calls to action.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="work">
-      <div class="container">
-        <div class="section-head">
-          <span class="kicker">Selected concepts</span>
-          <h2>A few things I've been creating.</h2>
-          <p>These sample project cards are layout examples. Replace them with your real projects, screenshots and live links before publishing.</p>
-        </div>
-        <div class="projects-grid">
-          <article class="project-card">
-            <div class="project-art art-one"><div class="mock-window"><div class="mock-line short"></div><div class="mock-line"></div><div class="mock-block"></div></div></div>
-            <span class="project-meta">Website concept · 01</span><h3>Creative Studio Website</h3><p>A modern, editorial-style website concept for a creative service brand, with a clear layout and confident visual identity.</p>
-          </article>
-          <article class="project-card">
-            <div class="project-art art-two"><div class="mock-window"><div class="mock-line short"></div><div class="mock-line"></div><div class="mock-block" style="background:linear-gradient(100deg,#5baca6,#8b80d9)"></div></div></div>
-            <span class="project-meta">Web application · 02</span><h3>Document Tools Dashboard</h3><p>A simple dashboard concept for organising useful document tools in a friendly, easy-to-navigate interface.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact" id="contact">
-      <div class="container">
-        <div class="section-head">
-          <span class="kicker">Get in touch</span>
-          <h2>Have a project in mind?</h2>
-          <p>Tell me a little about what you're planning. I'd be happy to hear about your idea and discuss how I can help.</p>
-        </div>
-        <div class="contact-panel">
-          <div><strong style="font:700 1.2rem Manrope">Let's create something great.</strong><p>For project enquiries and collaborations</p></div>
-          <a class="contact-email" href="mailto:meerab.khan@example.com">meerab.khan@example.com ↗</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-row">
-      <span>© <span id="year"></span> Meerab Khan. All rights reserved.</span>
-      <span>Designed with care · Built for the web</span>
     </div>
-  </footer>
-  <script>
-    const menuButton = document.querySelector("#menuToggle");
-    const navigation = document.querySelector("#navLinks");
 
-    menuButton.addEventListener("click", () => {
-      const isOpen = navigation.classList.toggle("open");
-      menuButton.setAttribute("aria-expanded", String(isOpen));
-      menuButton.textContent = isOpen ? "×" : "☰";
-    });
+    <div class="hero-visual">
+      <div class="decor-circle circle-one"></div>
+      <div class="decor-circle circle-two"></div>
+      <div class="profile-card">
+        <div class="profile-initials">MK</div>
+        <span class="profile-label">PORTFOLIO 2026</span>
+        <h2>Meerab Khan</h2>
+        <p>Web Developer<br>& Creative Designer</p>
+        <div class="profile-bottom">DESIGN WITH PURPOSE ✦</div>
+      </div>
+      <div class="floating-tag tag-top">✦ Creative Mind</div>
+      <div class="floating-tag tag-bottom">⌘ Clean Development</div>
+    </div>
+  </div>
+</section>
 
-    navigation.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navigation.classList.remove("open");
-        menuButton.setAttribute("aria-expanded", "false");
-        menuButton.textContent = "☰";
-      });
-    });
+<section class="section about" id="about">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-label">GET TO KNOW ME</span>
+      <h2>About <span>Me</span></h2>
+      <p>A little introduction about my creative journey.</p>
+    </div>
 
-    document.querySelector("#year").textContent = new Date().getFullYear();
-  </script>
+    <div class="about-grid">
+      <div class="about-highlight">
+        <span class="big-quote">“</span>
+        <h3>Turning ideas into meaningful digital experiences.</h3>
+        <p>Creativity, simplicity and attention to detail are at the heart of my work.</p>
+      </div>
+
+      <div class="about-text">
+        <h3>Hello! I'm Meerab Khan.</h3>
+        <p>
+          I'm passionate about website development and creative digital design.
+          I enjoy building attractive websites with thoughtful layouts,
+          smooth navigation and responsive interfaces.
+        </p>
+        <p>
+          My goal is to combine creativity and technology to create
+          digital experiences that are both visually appealing and practical.
+          I'm always exploring new ideas and improving my skills.
+        </p>
+
+        <a href="#contact" class="text-link">Let's work together ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section services" id="services">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-label">WHAT I OFFER</span>
+      <h2>My <span>Services</span></h2>
+      <p>Creative solutions designed to make your online presence stand out.</p>
+    </div>
+
+    <div class="service-grid">
+      <article class="service-card">
+        <div class="service-icon">⌘</div>
+        <h3>Website Development</h3>
+        <p>Modern, responsive websites built with clean and organized code.</p>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">✧</div>
+        <h3>UI & Web Design</h3>
+        <p>Beautiful layouts, balanced colors and user-friendly interfaces.</p>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">↗</div>
+        <h3>Landing Pages</h3>
+        <p>Professional landing pages for brands, businesses and personal projects.</p>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">✦</div>
+        <h3>Website Redesign</h3>
+        <p>Refreshing existing websites with a modern and polished appearance.</p>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">▣</div>
+        <h3>App Interfaces</h3>
+        <p>Clean interface concepts for useful and engaging digital applications.</p>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">◎</div>
+        <h3>Creative Solutions</h3>
+        <p>Thoughtful visual ideas to give every digital project its own identity.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section skills" id="skills">
+  <div class="container skills-grid">
+    <div>
+      <span class="section-label">MY EXPERTISE</span>
+      <h2>Tools & <span>Technologies</span></h2>
+      <p class="muted">The technologies and creative skills I work with.</p>
+    </div>
+
+    <div class="skill-tags">
+      <span>HTML5</span>
+      <span>CSS3</span>
+      <span>JavaScript</span>
+      <span>Responsive Design</span>
+      <span>UI Design</span>
+      <span>Web Development</span>
+      <span>Landing Pages</span>
+      <span>Creative Design</span>
+    </div>
+  </div>
+</section>
+
+<section class="section portfolio" id="portfolio">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-label">MY RECENT WORK</span>
+      <h2>Featured <span>Projects</span></h2>
+      <p>A selection of website and digital project concepts.</p>
+    </div>
+
+    <div class="project-grid">
+      <article class="project-card">
+        <div class="project-preview preview-one">
+          <div class="mini-browser">
+            <div class="browser-dots">● ● ●</div>
+            <div class="preview-title">Creative Studio</div>
+            <div class="preview-line"></div>
+            <div class="preview-block"></div>
+          </div>
+        </div>
+        <div class="project-details">
+          <span>WEB DESIGN</span>
+          <h3>Creative Studio Website</h3>
+          <p>A modern digital identity for a creative brand.</p>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-preview preview-two">
+          <div class="mini-browser">
+            <div class="browser-dots">● ● ●</div>
+            <div class="preview-title">Document Tools</div>
+            <div class="preview-line"></div>
+            <div class="preview-block green"></div>
+          </div>
+        </div>
+        <div class="project-details">
+          <span>WEB APPLICATION</span>
+          <h3>Smart Document Dashboard</h3>
+          <p>A simple and organized interface for document tools.</p>
+        </div>
+      </article>
+    </div>
+    <p class="project-note">Note: These are sample project concepts. Replace them with your actual work before publishing.</p>
+  </div>
+</section>
+
+<section class="section contact" id="contact">
+  <div class="container">
+    <div class="contact-box">
+      <span class="section-label">LET'S CONNECT</span>
+      <h2>Have a project in <span>mind?</span></h2>
+      <p>I'm always happy to hear about new ideas, creative projects and collaborations.</p>
+
+      <a class="btn light" href="mailto:meerab.khan@example.com">
+        Send Me an Email ↗
+      </a>
+
+      <div class="contact-email">meerab.khan@example.com</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <a class="logo" href="#home">Meerab<span>.</span></a>
+    <p>© <span id="year"></span> Meerab Khan. All rights reserved.</p>
+    <a href="#home">Back to top ↑</a>
+  </div>
+</footer>
+
 </body>
 </html>
+
