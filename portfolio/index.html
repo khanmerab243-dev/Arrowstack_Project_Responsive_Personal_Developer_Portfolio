@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Personal developer portfolio of Your Name" />
+    <title>Your Name | Developer</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="header">
+      <nav class="nav wrap">
+        <a href="#home" class="logo">Your Name</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+        <ul class="menu" id="menu">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><button class="theme-btn" type="button">Dark mode</button></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section id="home" class="hero wrap">
+        <p class="eyebrow">Hello, my name is</p>
+        <h1>Your Name</h1>
+        <p class="lead">I am a web developer who builds clean, responsive and accessible websites.</p>
+        <div class="actions">
+          <a href="#projects" class="btn">View projects</a>
+          <a href="#contact" class="btn outline">Contact me</a>
+        </div>
+      </section>
+
+      <section id="about" class="section wrap">
+        <h2>About</h2>
+        <p>
+          Write two or three sentences about yourself here: what you are studying or working on,
+          what you enjoy building and what you want to do next.
+        </p>
+      </section>
+
+      <section id="skills" class="section wrap">
+        <h2>Skills</h2>
+        <ul class="tags">
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>JavaScript</li>
+          <li>React</li>
+          <li>Git</li>
+        </ul>
+      </section>
+
+      <section id="projects" class="section wrap">
+        <h2>Projects</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Expense Tracker</h3>
+            <p>A responsive app for recording, filtering and summarising daily expenses.</p>
+            <p class="stack">React, Vite, CSS</p>
+            <a href="https://github.com/your-username/expense-tracker">View code</a>
+          </article>
+          <article class="card">
+            <h3>Project Two</h3>
+            <p>Describe the problem it solves and what you built.</p>
+            <p class="stack">Tools used</p>
+            <a href="https://github.com/your-username">View code</a>
+          </article>
+          <article class="card">
+            <h3>Project Three</h3>
+            <p>Describe the problem it solves and what you built.</p>
+            <p class="stack">Tools used</p>
+            <a href="https://github.com/your-username">View code</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" class="section wrap">
+        <h2>Contact</h2>
+        <form class="form" data-email="you@example.com">
+          <label>Name <input name="name" autocomplete="name" required /></label>
+          <label>Email <input name="email" type="email" autocomplete="email" required /></label>
+          <label>Message <textarea name="message" rows="5" required></textarea></label>
+          <button type="submit" class="btn">Send message</button>
+        </form>
+        <p class="links">
+          <a href="mailto:you@example.com">you@example.com</a>
+          <a href="https://github.com/your-username">GitHub</a>
+          <a href="https://www.linkedin.com/in/your-username">LinkedIn</a>
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>&copy; <span id="year"></span> Your Name</p>
+    </footer>
+  </body>
+</html>
